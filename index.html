@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun Ibu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#fff8fb,#fffdf7,#fff5f7);
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    max-width:850px;
+    width:100%;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:65px;
+    color:#d46a92;
+}
+
+.subtitle{
+    color:#888;
+    margin-bottom:30px;
+}
+
+.message{
+    text-align:justify;
+    line-height:2;
+    color:#555;
+    font-size:17px;
+    margin-top:20px;
+}
+
+.message p{
+    margin-bottom:18px;
+}
+
+.signature{
+    text-align:right;
+    margin-top:35px;
+    color:#d46a92;
+    font-weight:bold;
+}
+
+button{
+    margin-top:30px;
+    background:#d46a92;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.flower{
+    position:fixed;
+    top:-50px;
+    font-size:25px;
+    animation:fall linear infinite;
+    opacity:0.7;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(120vh) rotate(360deg);
+    }
+}
+
+.open-screen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#fff,#ffeef5);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    transition:1s;
+}
+
+.open-screen h2{
+    font-family:'Great Vibes';
+    font-size:50px;
+    color:#d46a92;
+}
+
+.open-screen p{
+    color:#666;
+    margin:20px;
+}
+
+.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.typing{
+    border-right:2px solid #d46a92;
+    white-space:nowrap;
+    overflow:hidden;
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:45px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .message{
+        font-size:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="open-screen" id="opening">
+    <h2>Assalamu'alaikum Ibu 🌹</h2>
+    <p>Ada sebuah doa dan ucapan yang ingin saya sampaikan.</p>
+    <button onclick="openLetter()">Buka Ucapan 💌</button>
+</div>
+
+<div id="flowers"></div>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Barakallahu Fii Umrik</h1>
+<div class="subtitle">Selamat Ulang Tahun, Ibu 🤍</div>
+
+<div class="message">
+
+<p>
+Assalamu'alaikum warahmatullahi wabarakatuh.
+</p>
+
+<p>
+Selamat ulang tahun, Ibu.
+Semoga Allah SWT senantiasa melimpahkan kesehatan, umur yang penuh keberkahan, kebahagiaan, serta rezeki yang halal dan melimpah untuk Ibu.
+</p>
+
+<p>
+Di hari yang istimewa ini, saya ingin mengucapkan terima kasih atas segala kebaikan, perhatian, dan kasih sayang yang selama ini Ibu berikan. Bagi saya, Ibu bukan hanya seorang atasan, tetapi juga sosok yang begitu saya hormati dan saya sayangi, seperti orang tua sendiri.
+</p>
+
+<p>
+Terima kasih karena selalu membimbing saya dengan penuh kesabaran, memberikan semangat di saat saya membutuhkannya, serta mengajarkan banyak hal yang sangat berarti dalam hidup saya.
+</p>
+
+<p>
+Semoga Allah SWT senantiasa menjaga setiap langkah Ibu, melimpahkan keberkahan dalam setiap urusan, memberikan kebahagiaan bersama keluarga, serta mengabulkan setiap doa dan harapan terbaik Ibu.
+</p>
+
+<p>
+Barakallahu fii umrik, Ibu. Semoga usia yang bertambah membawa ketenangan hati, kebahagiaan, serta keberkahan yang tidak pernah putus.
+</p>
+
+<p style="text-align:center;font-weight:bold;">
+Aamiin Ya Rabbal 'Alamin 🤲
+</p>
+
+</div>
+
+<div class="signature">
+Dengan penuh doa dan rasa hormat,<br>
+Poppy 🌷
+</div>
+
+<button onclick="playMusic()">
+🎵 Putar Musik
+</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</div>
+
+<script>
+
+function openLetter(){
+    document.getElementById("opening").classList.add("hide");
+    playMusic();
+}
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+const flowers = ["🌸","🌷","🤍","✨"];
+
+for(let i=0;i<30;i++){
+
+    let f=document.createElement("div");
+
+    f.className="flower";
+
+    f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+    f.style.left=Math.random()*100+"%";
+
+    f.style.animationDuration=(5+Math.random()*10)+"s";
+
+    f.style.fontSize=(20+Math.random()*20)+"px";
+
+    f.style.animationDelay=Math.random()*5+"s";
+
+    document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
